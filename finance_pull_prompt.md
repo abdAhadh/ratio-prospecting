@@ -98,5 +98,7 @@ Plus a `_SUMMARY.csv`: per-company counts (Exa found / Apollo found / overlap / 
 - Apollo follows parent domains (iff.com pulls all of IFF) - org-name fuzzy guard drops wrong-company rows and flags the company.
 - Word-boundary regex on abbreviations (CCO must not match inside "aCCOuntant").
 - Exa stale-role guard: keep only the person's primary current role; if Exa shows someone left, drop their stale Apollo row too.
+- **Email-domain gate — applies the moment an email is attached (e.g. at enrichment; this pull itself leaves E-mail ID empty):** the email's domain must equal the row's Company Website URL domain, or reject the row. Extends "strict company matching" to the email itself — this is what stops a *Pat McGrath Cosmetics* row going out at `@dsanddurga.com`. If a sub-brand resolves to a known parent/holdco domain (e.g. First Aid Beauty→`pg.com`, Skylar→`starcobrands.com`), keep it with `Needs Review = Y` instead of sending blind.
+- **Employment currency, not just presence:** LinkedIn/Apollo data lags, so the stale-role guard alone misses departures the source has not caught yet. Re-verify the current employer for any contact older than ~90 days before it enters a campaign, and parse "no longer here — contact X@…" auto-replies to swap in the named successor.
 - `manual_adds.json` / `manual_removes.json` for overrides.
 
